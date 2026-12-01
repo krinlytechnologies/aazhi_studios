@@ -80,9 +80,29 @@ export default function VillaJourneyExperience() {
     const onError = () => setVideoFailed(true);
     video.addEventListener("canplay", onCanPlay);
     video.addEventListener("error", onError);
+
+    // iOS Safari won't reliably honor a programmatic `currentTime` seek on a
+    // video that has never actually played — scroll-scrubbing would just
+    // sit frozen on the poster frame. A muted play() immediately followed by
+    // pause() "primes" the decoder (allowed without a user gesture because
+    // the video is muted) so the scrub-driven seeks in the scroll handler
+    // below start taking effect right away on iPhone.
+    const primeForScrubbing = () => {
+      video
+        .play()
+        .then(() => {
+          video.pause();
+          video.currentTime = 0;
+        })
+        .catch(() => {});
+    };
+    video.addEventListener("loadedmetadata", primeForScrubbing);
+    if (video.readyState >= 1) primeForScrubbing();
+
     return () => {
       video.removeEventListener("canplay", onCanPlay);
       video.removeEventListener("error", onError);
+      video.removeEventListener("loadedmetadata", primeForScrubbing);
     };
   }, [staticFallback]);
 

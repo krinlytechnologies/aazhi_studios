@@ -5,11 +5,7 @@ export default function Footer() {
     <footer className="border-t border-brown/10 bg-charcoal text-ivory">
       <div className="container-editorial flex flex-col gap-8 py-14 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <div className="flex items-center gap-3">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/logo-transparent.png" alt="Hash Theory" className="h-10 w-10" />
-            <p className="heading-display text-xl">Hash Theory</p>
-          </div>
+          <p className="heading-display text-xl">Hash Theory</p>
           <p className="mt-2 max-w-sm text-sm text-ivory/70">
             Every Space Has a Theory.
           </p>

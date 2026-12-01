@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRef } from "react";
 import { useRevealOnScroll } from "@/lib/useRevealOnScroll";
 
@@ -10,6 +11,7 @@ interface GalleryImage {
 
 interface GalleryCategory {
   label: string;
+  slug: string;
   description: string;
   images: GalleryImage[];
 }
@@ -17,6 +19,7 @@ interface GalleryCategory {
 const GALLERY: GalleryCategory[] = [
   {
     label: "Living",
+    slug: "living",
     description:
       "The room that has to do the most — gather, host, and unwind — so layout and light come first, finish and furniture second.",
     images: [
@@ -28,6 +31,7 @@ const GALLERY: GalleryCategory[] = [
   },
   {
     label: "Kitchen",
+    slug: "kitchen",
     description:
       "Built around how you actually cook: storage where your hands reach first, worktops that keep pace with real use.",
     images: [
@@ -38,6 +42,7 @@ const GALLERY: GalleryCategory[] = [
   },
   {
     label: "Bedroom",
+    slug: "bedroom",
     description:
       "A quieter palette and softer light — the one space designed purely to help you switch off.",
     images: [
@@ -48,6 +53,7 @@ const GALLERY: GalleryCategory[] = [
   },
   {
     label: "Kid's Room",
+    slug: "kid-room",
     description:
       "Playful without being precious — durable materials and storage that grows with the child, not just the trend.",
     images: [
@@ -59,6 +65,7 @@ const GALLERY: GalleryCategory[] = [
   },
   {
     label: "Bathroom",
+    slug: "bathroom",
     description:
       "Small footprint, high stakes — every fixture and finish chosen for a space that has to feel calm every single day.",
     images: [
@@ -70,6 +77,7 @@ const GALLERY: GalleryCategory[] = [
   },
   {
     label: "Cafes",
+    slug: "cafe",
     description:
       "Commercial spaces that still feel designed for people — seating, acoustics, and atmosphere tuned for long stays.",
     images: [
@@ -95,7 +103,13 @@ function imageSrc({ folder, file }: GalleryImage): string {
  * category so the journal reads as a sequence of hand-laid-out spreads
  * rather than a repeating grid.
  */
-function CategoryBlock({ label, description, images, index }: GalleryCategory & { index: number }) {
+function CategoryBlock({
+  label,
+  slug,
+  description,
+  images,
+  index,
+}: GalleryCategory & { index: number }) {
   const [hero, ...rest] = images;
   const reversed = index % 2 === 1;
   const mosaicRows = Math.ceil(rest.length / 2);
@@ -118,15 +132,15 @@ function CategoryBlock({ label, description, images, index }: GalleryCategory & 
             <p className="eyebrow text-terracotta">Issue {String(index + 1).padStart(2, "0")}</p>
             <h3 className="heading-display text-4xl text-brown sm:text-5xl">{label}</h3>
             <p className="max-w-sm text-base leading-relaxed text-charcoal/70">{description}</p>
-            <a
-              href="#contact"
+            <Link
+              href={`/story/${slug}`}
               className="eyebrow group mt-2 inline-flex w-fit items-center gap-2 text-brown transition-colors hover:text-terracotta"
             >
               Read the Story
               <span aria-hidden className="transition-transform group-hover:translate-x-1">
                 &rarr;
               </span>
-            </a>
+            </Link>
           </div>
 
           <div

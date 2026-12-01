@@ -4,7 +4,7 @@ import { useRef } from "react";
 import { useRevealOnScroll } from "@/lib/useRevealOnScroll";
 
 /**
- * Human Connection — the section exists to build trust and aspiration
+ *  — the section exists to build trust and aspiration
  * through what thoughtful interiors actually change about daily life. No
  * client quote is attributed here; when a real testimonial is available it
  * can be dropped into this slot rather than one being invented for it.
@@ -14,7 +14,7 @@ export default function HumanConnection() {
   useRevealOnScroll(revealRefs, [], { translateY: 28, threshold: 0.2, stagger: 120 });
 
   return (
-    <section id="human-connection" className="section bg-ivory">
+    <section id="human-connection" className="section texture-linen">
       <div className="container-editorial grid items-center gap-14 md:grid-cols-2 md:gap-20">
         <div
           ref={(el) => {
@@ -37,7 +37,7 @@ export default function HumanConnection() {
           }}
           className="order-1 md:order-2"
         >
-          <p className="eyebrow text-brown/60">Human Connection</p>
+          <p className="eyebrow text-brown/60"></p>
           <h2 className="heading-display mt-6 max-w-lg text-4xl text-brown sm:text-5xl">
             A home shapes how you live in it, every single day.
           </h2>

@@ -2,7 +2,7 @@ import EnquiryModal from "@/components/EnquiryModal";
 
 export default function Contact() {
   return (
-    <section id="contact" className="section bg-charcoal text-ivory">
+    <section id="contact" className="section texture-linen-dark text-ivory">
       <div className="container-editorial grid gap-12 md:grid-cols-[0.6fr_1fr] md:gap-16">
         <p className="eyebrow text-terracotta">Begin Your Story</p>
         <div className="max-w-xl">

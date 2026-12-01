@@ -63,7 +63,7 @@ export default function DesignProcess() {
   }, []);
 
   return (
-    <section id="design-process" className="section bg-ivory">
+    <section id="design-process" className="section texture-linen">
       <div className="container-editorial">
         <p className="eyebrow text-brown/60">Our Design Process</p>
         <h2 className="heading-display mt-6 max-w-3xl text-4xl text-brown sm:text-5xl">

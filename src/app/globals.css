@@ -75,3 +75,26 @@ body {
 .text-balance {
   text-wrap: balance;
 }
+
+/* Woven-linen ground for light (ivory/stone) sections — the real fabric
+   photo (public/bg.png), tiled small so the weave stays fine-grained, with
+   a near-opaque ivory wash over it so it reads as a subtle paper-like
+   texture rather than a loud photographic background. */
+.texture-linen {
+  background-color: var(--color-ivory);
+  background-image:
+    linear-gradient(rgba(241, 234, 224, 0.88), rgba(241, 234, 224, 0.88)),
+    url("/bg.png");
+  background-size: auto, 340px;
+  background-repeat: repeat, repeat;
+}
+
+/* Same linen photo, tuned for dark (charcoal) sections. */
+.texture-linen-dark {
+  background-color: var(--color-charcoal);
+  background-image:
+    linear-gradient(rgba(42, 38, 33, 0.93), rgba(42, 38, 33, 0.93)),
+    url("/bg.png");
+  background-size: auto, 340px;
+  background-repeat: repeat, repeat;
+}

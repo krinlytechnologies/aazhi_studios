@@ -15,7 +15,7 @@ export default function Philosophy() {
   useRevealOnScroll(revealRefs, [], { translateY: 28, threshold: 0.2, stagger: 120 });
 
   return (
-    <section id="philosophy" className="section bg-ivory">
+    <section id="philosophy" className="section texture-linen">
       <div className="container-editorial">
         <p
           ref={(el) => {

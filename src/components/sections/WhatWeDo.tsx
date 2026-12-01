@@ -8,29 +8,48 @@ import { useRevealOnScroll } from "@/lib/useRevealOnScroll";
 interface Service {
   title: string;
   description: string;
-  image: string;
+  highlights: string[];
 }
 
 const SERVICES: Service[] = [
   {
     title: "Space Planning",
-    description: "Layouts that resolve flow, light, and function before a single material is chosen.",
-    image: "/wedo/1.png",
+    description:
+      "Layouts that resolve flow, light, and function before a single material is chosen.",
+    highlights: [
+      "Circulation & zoning studies",
+      "Daylight and sightline mapping",
+      "Furniture layout & scale testing",
+    ],
   },
   {
     title: "Residential Interiors",
-    description: "End-to-end interior design for homes, from spatial planning to final styling.",
-    image: "/wedo/2.png",
+    description:
+      "End-to-end interior design for homes, from spatial planning to final styling.",
+    highlights: [
+      "Concept development & 3D visualisation",
+      "Material, finish & lighting selection",
+      "Turnkey execution & site supervision",
+    ],
   },
   {
     title: "Commercial Interiors",
-    description: "Thoughtful commercial spaces designed to balance brand identity, functionality, and a refined aesthetic.",
-    image: "/wedo/3.png",
+    description:
+      "Thoughtful commercial spaces designed to balance brand identity, functionality, and a refined aesthetic.",
+    highlights: [
+      "Brand-led spatial storytelling",
+      "Customer flow & acoustics planning",
+      "Durable, maintenance-friendly finishes",
+    ],
   },
   {
     title: "Bespoke Furniture & Styling",
     description: "Custom pieces and final styling that bring a space to its finished state.",
-    image: "/wedo/4.png",
+    highlights: [
+      "Custom furniture design & detailing",
+      "Soft furnishing & styling curation",
+      "Final walkthrough & handover styling",
+    ],
   },
 ];
 
@@ -121,7 +140,7 @@ export default function WhatWeDo() {
   }, []);
 
   return (
-    <section id="what-we-do" className="bg-stone/30">
+    <section id="what-we-do" className="texture-linen">
       {/* Desktop: pinned, stacking deck of cards. */}
       <div ref={sectionRef} className="relative hidden h-screen w-full overflow-hidden md:block">
         {SERVICES.map((service, i) => (
@@ -130,7 +149,7 @@ export default function WhatWeDo() {
             ref={(el) => {
               cardRefs.current[i] = el;
             }}
-            className="absolute inset-0 flex items-center bg-ivory"
+            className="absolute inset-0 flex items-center texture-linen"
             style={{ transformOrigin: "center top" }}
           >
             <div className="container-editorial grid w-full items-center gap-14 lg:grid-cols-2">
@@ -145,14 +164,18 @@ export default function WhatWeDo() {
                   {service.description}
                 </p>
               </div>
-              <div className="relative aspect-[4/3] overflow-hidden rounded-sm shadow-xl">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={service.image}
-                  alt={service.title}
-                  loading={i === 0 ? "eager" : "lazy"}
-                  className="h-full w-full object-cover"
-                />
+              <div className="relative flex aspect-[4/3] flex-col justify-center overflow-hidden rounded-sm bg-charcoal px-10 py-10 text-ivory shadow-xl">
+                <span className="heading-display text-6xl text-terracotta/60">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <ul className="mt-6 flex flex-col gap-4">
+                  {service.highlights.map((item) => (
+                    <li key={item} className="flex items-start gap-3 text-base text-ivory/85">
+                      <span aria-hidden className="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-terracotta" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
           </div>
@@ -182,14 +205,18 @@ export default function WhatWeDo() {
               <p className="mt-4 text-base leading-relaxed text-charcoal/75">
                 {service.description}
               </p>
-              <div className="relative mt-6 aspect-[4/3] overflow-hidden rounded-sm">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={service.image}
-                  alt={service.title}
-                  loading="lazy"
-                  className="h-full w-full object-cover"
-                />
+              <div className="relative mt-6 flex flex-col overflow-hidden rounded-sm bg-charcoal px-7 py-8 text-ivory">
+                <span className="heading-display text-4xl text-terracotta/60">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <ul className="mt-5 flex flex-col gap-3">
+                  {service.highlights.map((item) => (
+                    <li key={item} className="flex items-start gap-3 text-sm text-ivory/85">
+                      <span aria-hidden className="mt-1.5 h-1.5 w-1.5 flex-none rounded-full bg-terracotta" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
           ))}

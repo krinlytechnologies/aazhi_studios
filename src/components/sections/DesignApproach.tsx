@@ -37,7 +37,7 @@ export default function DesignApproach() {
   useRevealOnScroll(pillarRefs, [], { translateY: 24, threshold: 0.25, stagger: 120 });
 
   return (
-    <section id="design-approach" className="section bg-charcoal text-ivory">
+    <section id="design-approach" className="section texture-linen-dark text-ivory">
       <div className="container-editorial">
         <p className="eyebrow text-ivory/50">Our Design Approach</p>
         <h2 className="heading-display text-balance mt-6 max-w-4xl text-4xl sm:text-5xl md:text-6xl">
