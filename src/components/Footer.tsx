@@ -5,7 +5,7 @@ export default function Footer() {
     <footer className="border-t border-brown/10 bg-charcoal text-ivory">
       <div className="container-editorial flex flex-col gap-8 py-14 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <p className="heading-display text-xl">Hash Theory</p>
+          <p className="heading-display text-xl">Hash Theory  by Aazhi studio</p>
           <p className="mt-2 max-w-sm text-sm text-ivory/70">
             Every Space Has a Theory.
           </p>
