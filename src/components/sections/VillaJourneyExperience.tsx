@@ -336,8 +336,9 @@ export default function VillaJourneyExperience() {
       <div ref={bridgeRef} className="pointer-events-none absolute inset-0 z-20 bg-ivory opacity-0" />
 
       {showLoadingHint && (
-        <div className="pointer-events-none absolute bottom-6 left-1/2 z-10 -translate-x-1/2">
-          <span className="block h-1.5 w-1.5 animate-pulse rounded-full bg-ivory/70" />
+        <div className="pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-center gap-4 bg-charcoal/40">
+          <span className="block h-10 w-10 animate-spin rounded-full border-2 border-ivory/30 border-t-ivory" />
+          <span className="eyebrow text-xs text-ivory/70">Loading the walkthrough&hellip;</span>
         </div>
       )}
 
