@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useRef } from "react";
 import { useRevealOnScroll } from "@/lib/useRevealOnScroll";
 
@@ -132,7 +131,7 @@ function CategoryBlock({
             <p className="eyebrow text-terracotta">Issue {String(index + 1).padStart(2, "0")}</p>
             <h3 className="heading-display text-4xl text-brown sm:text-5xl">{label}</h3>
             <p className="max-w-sm text-base leading-relaxed text-charcoal/70">{description}</p>
-            <Link
+            <a
               href={`/story/${slug}`}
               className="eyebrow group mt-2 inline-flex w-fit items-center gap-2 text-brown transition-colors hover:text-terracotta"
             >
@@ -140,7 +139,7 @@ function CategoryBlock({
               <span aria-hidden className="transition-transform group-hover:translate-x-1">
                 &rarr;
               </span>
-            </Link>
+            </a>
           </div>
 
           <div

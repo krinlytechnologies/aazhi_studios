@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import EnquiryModal from "@/components/EnquiryModal";
 import { STORY_BRIEFS, getStoryBrief } from "@/data/storyBriefs";
@@ -44,12 +43,12 @@ export default async function StoryPage({
       <div className="section">
         <div className="container-editorial grid gap-14 md:grid-cols-12 md:gap-10">
           <div className="md:col-span-4">
-            <Link
+            <a
               href="/#projects"
               className="eyebrow inline-flex items-center gap-2 text-brown/70 transition-colors hover:text-terracotta"
             >
               <span aria-hidden>&larr;</span> Back to The Space Journal
-            </Link>
+            </a>
           </div>
 
           <div className="max-w-2xl md:col-span-8">
